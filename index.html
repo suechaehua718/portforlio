@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IT와 컴퓨터를 사랑하는 몽땅이의 개발자 포트폴리오">
+  <title>MONGDDANG | Developer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d12;
+      --panel: #101820;
+      --panel2: #151f28;
+      --green: #55e69a;
+      --blue: #65b8ff;
+      --purple: #bd9cff;
+      --text: #dce7ed;
+      --muted: #82939f;
+      --border: #25343e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Fira Code', 'Noto Sans KR', monospace;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .terminal {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(0,0,0,.3);
+    }
+
+    .terminal-header {
+      background: #18232d;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff605c; }
+    .yellow { background: #ffbd44; }
+    .green-dot { background: #00ca4e; }
+
+    .terminal-title {
+      margin-left: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .terminal-body {
+      padding: 45px 40px;
+      min-height: 370px;
+    }
+
+    .command {
+      color: var(--green);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(25px, 4vw, 43px);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .highlight {
+      color: var(--green);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 22px;
+      background: var(--green);
+      vertical-align: middle;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--green);
+      color: var(--green);
+      border-radius: 5px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: var(--green);
+      color: #080d12;
+    }
+
+    .btn.secondary {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn.secondary:hover {
+      background: var(--panel2);
+      color: var(--green);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 85px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 25px;
+      margin-bottom: 35px;
+    }
+
+    .section-title span {
+      color: var(--green);
+    }
+
+    /* About */
+
+    .about-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 8px;
+    }
+
+    .about-box p {
+      color: #aabac4;
+      font-size: 14px;
+      margin-bottom: 15px;
+      word-break: keep-all;
+    }
+
+    .about-box strong {
+      color: var(--green);
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 23px;
+      transition: .2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--green);
+      transform: translateY(-4px);
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      color: var(--green);
+      margin-bottom: 17px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tag {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #b7c7d0;
+    }
+
+    /* Projects */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 25px;
+      transition: .2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+    }
+
+    .project-number {
+      color: var(--green);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .project-card .tags {
+      margin-bottom: 18px;
+    }
+
+    .project-status {
+      font-size: 11px;
+      color: var(--blue);
+    }
+
+    /* Contact */
+
+    .contact-box {
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 45px 20px;
+      border-radius: 8px;
+    }
+
+    .contact-box h3 {
+      color: var(--green);
+      font-size: 21px;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 700px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .hero {
+        min-height: 550px;
+      }
+
+      .terminal-body {
+        padding: 30px 20px;
+      }
+
+      .skills-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-links {
+        gap: 8px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">MONGDDANG.dev</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <div class="hero container">
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green-dot"></span>
+          <span class="terminal-title">mongddang@portfolio: ~</span>
+        </div>
+
+        <div class="terminal-body">
+          <div class="command">
+            mongddang@portfolio:~$ whoami
+          </div>
+
+          <h1>
+            안녕하세요,<br>
+            IT와 컴퓨터를 사랑하는<br>
+            <span class="highlight">몽땅이</span>입니다.
+          </h1>
+
+          <p class="hero-description">
+            저는 서버와 네트워크를 탐구하고,<br>
+            이를 직접 구축하며 성장합니다.
+          </p>
+
+          <div class="buttons">
+            <a href="#projects" class="btn">./projects.sh</a>
+            <a href="#skills" class="btn secondary">show skills</a>
+          </div>
+
+          <br>
+          <div class="command">
+            mongddang@portfolio:~$ <span class="cursor"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">
+          <span>01.</span> About Me
+        </h2>
+
+        <div class="about-box">
+          <p>
+            안녕하세요! IT 인프라와 컴퓨터 기술에 관심이 많은
+            몽땅이입니다.
+          </p>
+
+          <p>
+            컴퓨터가 서로 연결되고, 서버를 통해 다양한 서비스가
+            제공되는 과정에 흥미를 느껴 네트워크와 서버를 공부하기 시작했습니다.
+          </p>
+
+          <p>
+            Linux 환경에서 웹 서버와 DNS 서버를 구축하고,
+            Docker를 활용한 컨테이너 환경과
+            Prometheus 및 Grafana 기반 모니터링 시스템과 같은 인프라를
+            직접 구성하며 경험을 쌓고 있습니다.
+          </p>
+
+          <p>
+            단순히 기술을 배우는 것에 그치지 않고,
+            직접 구축하고 발생한 문제를 해결하는 과정을 중요하게 생각합니다.
+          </p>
+
+          <p>
+            앞으로도 새로운 기술에 도전하며 안정적인 IT 인프라를
+            설계하고 운영할 수 있는 사람으로 성장하는 것이 목표입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">
+          <span>02.</span> Tech Stack
+        </h2>
+
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <h3>> Infrastructure & DevOps</h3>
+            <div class="tags">
+              <span class="tag">Linux</span>
+              <span class="tag">Ubuntu</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Prometheus</span>
+              <span class="tag">Grafana</span>
+              <span class="tag">Alertmanager</span>
+              <span class="tag">Nginx</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>> Network</h3>
+            <div class="tags">
+              <span class="tag">TCP/IP</span>
+              <span class="tag">VLAN</span>
+              <span class="tag">Static Routing</span>
+              <span class="tag">NAT</span>
+              <span class="tag">DNS</span>
+              <span class="tag">WireGuard</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>> Backend & Development</h3>
+            <div class="tags">
+              <span class="tag">C</span>
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>> Tools & Environment</h3>
+            <div class="tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">VMware</span>
+              <span class="tag">WSL</span>
+              <span class="tag">Linux Terminal</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">
+          <span>03.</span> Projects
+        </h2>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <div class="project-number">PROJECT_01</div>
+            <h3>Server Monitoring System</h3>
+            <p>
+              Prometheus와 Grafana를 활용하여
+              서버의 CPU, 메모리, 네트워크 및 디스크 상태를
+              시각화하는 모니터링 시스템을 구축했습니다.
+              Alertmanager를 활용한 알림 기능도 구성했습니다.
+            </p>
+            <div class="tags">
+              <span class="tag">Ubuntu</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Prometheus</span>
+              <span class="tag">Grafana</span>
+              <span class="tag">Alertmanager</span>
+            </div>
+            <div class="project-status">● Infrastructure / Monitoring</div>
+          </article>
+
+
+          <article class="project-card">
+            <div class="project-number">PROJECT_02</div>
+            <h3>Linux Server Lab</h3>
+            <p>
+              가상 머신을 활용해 Linux 서버 환경을 구축하고
+              DNS, 웹 서버, 원격 접속, 네트워크 라우팅 및
+              Docker 컨테이너 환경을 실습했습니다.
+            </p>
+            <div class="tags">
+              <span class="tag">Linux</span>
+              <span class="tag">Ubuntu</span>
+              <span class="tag">Nginx</span>
+              <span class="tag">DNS</span>
+              <span class="tag">VMware</span>
+            </div>
+            <div class="project-status">● Infrastructure / Server</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+        <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">
+          <span>04.</span> Contact
+        </h2>
+
+        <div class="contact-box">
+          <h3>Let's Connect!</h3>
+
+          <p>
+            새로운 기술과 프로젝트에 관심이 많습니다.<br>
+            언제든 편하게 연락해 주세요.
+          </p>
+
+          <!-- 아래 주소를 본인의 정보로 수정하세요 -->
+          <div class="buttons" style="justify-content:center;">
+            <a href="https://gmail.com" class="btn">
+              Email : xxjustinxxsss0823@gmail.com
+            </a>
+             </div>
+        </div>
+      </div>
+    </section>
+
+   
+
+  </main>
+
+  <footer>
+    <p>© 2026 MONGDDANG. Built with HTML, CSS & JavaScript.</p>
+    <p>Keep Learning. Keep Building.</p>
+  </footer>
+
+  <script>
+    // 부드러운 페이지 이동
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
